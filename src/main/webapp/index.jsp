@@ -18,8 +18,8 @@ pageEncoding="UTF-8"%>
 <div class="list-group text-center py-3 px-3">
 <h2>Функции системы</h2>
 <ul class="list-group list-group-flush">
-<li class="list-group-item list-group-item-primary"><a href="#">Площадки</a>
-<li class="list-group-item list-group-item-info"><a href="#">Валюты</a>
+<li class="list-group-item list-group-item-primary"><a href="/Labs/deal">Сделки</a>
+<li class="list-group-item list-group-item-info"><a href="/Labs/place">Площадки</a>
 </ul>
 </div>
 <br><br>

@@ -6,43 +6,32 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.PrintWriter;
 
 /**
  * Servlet implementation class DealPlaceServlet
  */
-@WebServlet("/deal_place")
+@WebServlet("/place")
 public class DealPlaceServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
        
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
     public DealPlaceServlet() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-    protected void doGet(HttpServletRequest request,
-    		HttpServletResponse response) throws ServletException, IOException {
-    		response.setContentType("text/html");
-    		PrintWriter writer = response.getWriter();
-    		try {
-    		writer.println("<h2>Привет DealPlace</h2>");
-    		} finally {
-    		writer.close();
-    		}
-    		}
-
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
-
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        request.getRequestDispatcher("/view/place.jsp").forward(request, response);
+    }
+            
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        
+        String inputRole = request.getParameter("inputRole");
+        
+      
+        System.out.println("Новая площадка: " + inputRole);
+        
+        
+        response.sendRedirect("place");
+    }
 }
